@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FactoryGuard AI Dashboard</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; }
+        .upload-box { border: 2px dashed #ccc; padding: 30px; text-align: center; margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .critical { color: red; font-weight: bold; }
+        .normal { color: green; font-weight: bold; }
+        button { padding: 10px 20px; background-color: #007bff; color: white; border: none; cursor: pointer; }
+        button:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+    <h1>🏭 FactoryGuard AI Dashboard</h1>
+    <p>Upload a sensor data CSV file to check for machine failures.</p>
+
+    <div class="upload-box">
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="file" accept=".csv" required>
+            <button type="submit">Analyze Data</button>
+        </form>
+    </div>
+
+    {% if predictions %}
+    <h2>📊 Analysis Results</h2>
+    <table>
+        <tr>
+            <th>Machine ID</th>
+            <th>Failure Probability</th>
+            <th>Risk Level</th>
+            <th>Top Risk Factor</th>
+        </tr>
+        {% for row in predictions %}
+        <tr>
+            <td>{{ row.id }}</td>
+            <td>{{ row.prob }}</td>
+            <td class="{{ row.risk_class }}">{{ row.risk }}</td>
+            <td>{{ row.factor }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% endif %}
+</body>
+</html>
